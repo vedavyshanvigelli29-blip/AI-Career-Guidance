@@ -5,7 +5,8 @@ from crewai import Task
 from crewai import Crew
 from crewai import LLM
 
-os.environ["GOOGLE_API_KEY"] = "AQ.Ab8RN6KF4mn9tgQOcndXrpJbTa2YsLoQOQYNxylHXO4cR6M8vw"
+os.environ["GOOGLE_API_KEY"] = "my_api_key"
+GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY")
 
 llm = LLM(
     model="gemini/gemini-2.5-flash",
