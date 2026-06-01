@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Learning Roadmap</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,.75),
+rgba(0,0,0,.85)),
+url("https://images.unsplash.com/photo-1677442136019-21780ecad995");
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+
+padding:40px;
+}
+
+.container{
+
+max-width:1100px;
+margin:auto;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:
+0 8px 32px rgba(0,0,0,.4);
+
+color:white;
+}
+
+.heading{
+
+text-align:center;
+
+font-size:48px;
+
+font-weight:700;
+
+color:#00e5ff;
+
+margin-bottom:30px;
+}
+
+.subheading{
+
+text-align:center;
+
+font-size:18px;
+
+color:#cbd5e1;
+
+margin-bottom:40px;
+}
+
+.roadmap-card{
+
+background:rgba(255,255,255,.08);
+
+padding:35px;
+
+border-radius:20px;
+
+line-height:2;
+
+font-size:18px;
+
+white-space:pre-wrap;
+
+color:#f8fafc;
+
+box-shadow:
+0 4px 15px rgba(0,0,0,.25);
+}
+
+.back-btn{
+
+display:block;
+
+width:280px;
+
+margin:40px auto 0;
+
+padding:15px;
+
+text-align:center;
+
+text-decoration:none;
+
+font-size:18px;
+
+font-weight:600;
+
+color:white;
+
+border-radius:12px;
+
+background:
+linear-gradient(
+45deg,
+#00e5ff,
+#7c4dff);
+
+transition:.3s;
+}
+
+.back-btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 10px 25px rgba(124,77,255,.4);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="heading">
+🗺️ AI Learning Roadmap
+</h1>
+
+<p class="subheading">
+Personalized roadmap generated based on your Assessment and Career Recommendation
+</p>
+
+<div class="roadmap-card">
+
+{{ roadmap_report }}
+
+</div>
+
+<a href="/main_dashboard" class="back-btn">
+⬅ Back To Dashboard
+</a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+
+
+<html>
+
+
+
+<head>
+
+
+
+<title>Profile Setup</title>
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+<link rel="stylesheet"
+
+href="{{ url_for('static', filename='ai.css') }}">
+
+
+
+<style>
+
+
+
+textarea{
+
+width:100%;
+
+padding:15px;
+
+margin:10px 0;
+
+border:none;
+
+border-radius:12px;
+
+background:rgba(255,255,255,0.1);
+
+color:white;
+
+font-size:16px;
+
+resize:none;
+
+}
+
+
+
+textarea::placeholder{
+
+color:#ccc;
+
+}
+
+
+
+</style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="card">
+
+
+
+<h1>👤 Profile Setup</h1>
+
+
+
+<p>
+
+Complete your profile to receive
+
+personalized AI career guidance.
+
+</p>
+
+
+
+<form method="POST">
+
+
+
+<input
+
+type="text"
+
+name="fullname"
+
+placeholder="Full Name"
+
+required>
+
+
+
+<input
+
+type="number"
+
+name="age"
+
+placeholder="Age"
+
+required>
+
+
+
+<input
+
+type="text"
+
+name="branch"
+
+placeholder="Branch (CSE, ECE, IT...)"
+
+required>
+
+
+
+<input
+
+type="text"
+
+name="year"
+
+placeholder="Year (1st Year, 2nd Year...)"
+
+required>
+
+
+
+<input
+
+type="text"
+
+name="cgpa"
+
+placeholder="CGPA"
+
+required>
+
+
+
+<textarea
+
+name="skills"
+
+rows="3"
+
+placeholder="Skills (Python, C, SQL, HTML...)"
+
+required></textarea>
+
+
+
+<textarea
+
+name="interests"
+
+rows="3"
+
+placeholder="Interests (AI, Cybersecurity, Web Development...)"
+
+required></textarea>
+
+
+
+<textarea
+
+name="goal"
+
+rows="3"
+
+placeholder="Career Goal (AI Engineer, Data Scientist...)"
+
+required></textarea>
+
+
+
+<button type="submit">
+
+Save Profile
+
+</button>
+
+
+
+</form>
+
+
+
+<br>
+
+
+
+<a href="/main_dashboard">
+
+⬅ Back to Dashboard
+
+</a>
+
+
+
+</div>
+
+
+
+</body>
+
+
+
+</html>

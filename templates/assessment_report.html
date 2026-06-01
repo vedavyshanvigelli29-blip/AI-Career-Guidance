@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Assessment Report</title>
+
+<style>
+
+body{
+background:#0f172a;
+font-family:Poppins,sans-serif;
+color:white;
+padding:40px;
+}
+
+.container{
+
+max-width:1000px;
+
+margin:auto;
+
+background:#1e293b;
+
+padding:40px;
+
+border-radius:20px;
+}
+
+h1{
+text-align:center;
+color:#38bdf8;
+}
+
+.score{
+
+text-align:center;
+
+font-size:45px;
+
+color:#22c55e;
+
+margin:20px 0;
+}
+
+.report{
+
+background:#334155;
+
+padding:25px;
+
+border-radius:15px;
+
+margin-top:20px;
+
+white-space:pre-wrap;
+}
+
+.btn{
+
+display:block;
+
+text-align:center;
+
+margin-top:30px;
+
+padding:15px;
+
+background:#06b6d4;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Assessment Evaluation Report</h1>
+
+<div class="score">
+
+{{ score }}/10
+
+</div>
+<h2 style="text-align:center;color:#38bdf8;">
+Skill Level : {{ level }}
+</h2>
+<h2>
+Correct Answers : {{ correct }}
+</h2>
+
+<h2>
+Wrong Answers : {{ wrong }}
+</h2>
+
+<div class="report">
+
+{{ report }}
+
+</div>
+
+<h2>
+Wrong Answer Analysis
+</h2>
+
+{% for item in wrong_answers %}
+
+<div class="report">
+
+<b>Question:</b>
+
+{{ item.question }}
+
+<br><br>
+
+<b>Your Answer:</b>
+
+{{ item.your_answer }}
+
+<br><br>
+
+<b>Correct Answer:</b>
+
+{{ item.correct_answer }}
+
+</div>
+
+{% endfor %}
+
+<div class="report">
+
+{{ report }}
+
+</div>
+
+<a
+href="/main_dashboard"
+class="btn">
+
+Back To Dashboard
+
+</a>
+
+</div>
+
+</body>
+
+</html>

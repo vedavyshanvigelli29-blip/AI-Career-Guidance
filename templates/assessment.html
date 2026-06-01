@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Assessment Module</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,.75),
+rgba(0,0,0,.85)),
+url("https://images.unsplash.com/photo-1677442136019-21780ecad995");
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+
+padding:40px;
+}
+
+.container{
+
+max-width:1000px;
+
+margin:auto;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+padding:40px;
+
+border-radius:25px;
+
+color:white;
+}
+
+h1{
+
+text-align:center;
+
+color:#00e5ff;
+
+margin-bottom:30px;
+}
+
+.question{
+
+padding:20px;
+
+margin-bottom:20px;
+
+background:rgba(255,255,255,.05);
+
+border-radius:15px;
+}
+
+.question h3{
+
+margin-bottom:15px;
+}
+
+.option{
+
+display:block;
+
+margin:10px 0;
+}
+
+.submit-btn{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+45deg,
+#00e5ff,
+#7c4dff);
+
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📋 Assessment Module</h1>
+
+<form method="POST" action="/submit_assessment">
+
+{% for q in questions %}
+
+<div class="question">
+
+<h3>
+{{ loop.index }}. {{ q.question }}
+</h3>
+
+{% for option in q.options %}
+
+<label class="option">
+
+<input
+type="radio"
+name="q{{ loop.index }}"
+value="{{ option }}"
+required>
+
+{{ option }}
+
+</label>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+<button
+type="submit"
+class="submit-btn">
+
+submit Assessment
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

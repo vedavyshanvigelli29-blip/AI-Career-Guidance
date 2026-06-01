@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OTP Verification</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='ai.css') }}">
+
+<style>
+
+.timer{
+    font-size:20px;
+    color:red;
+    margin:15px 0;
+    font-weight:bold;
+}
+
+.resend-btn{
+    background:#ff9800;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>📧 Verify OTP</h1>
+
+<p>
+We have sent an OTP to your email.
+</p>
+
+<div class="timer">
+OTP Expires In:
+<span id="countdown">120</span> sec
+</div>
+
+<form method="POST">
+
+<input
+type="text"
+name="otp"
+placeholder="Enter OTP"
+required>
+
+<button type="submit">
+Verify OTP
+</button>
+
+</form>
+
+<br>
+
+<form action="/resend_otp" method="POST">
+
+<button
+class="resend-btn"
+id="resendBtn"
+disabled>
+Resend OTP
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+let timeLeft = 120;
+
+let timer = setInterval(function(){
+
+    timeLeft--;
+
+    document.getElementById(
+    "countdown"
+    ).innerHTML = timeLeft;
+
+    if(timeLeft <= 0){
+
+        clearInterval(timer);
+
+        document.getElementById(
+        "countdown"
+        ).innerHTML = "Expired";
+
+        document.getElementById(
+        "resendBtn"
+        ).disabled = false;
+    }
+
+},1000);
+
+</script>
+
+</body>
+</html>

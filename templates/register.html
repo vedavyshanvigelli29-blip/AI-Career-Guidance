@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<script>
+
+function validateForm() {
+
+    let password =
+    document.getElementsByName(
+    "password")[0].value;
+
+    let confirm =
+    document.getElementsByName(
+    "confirm_password")[0].value;
+
+    let pattern =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if(!pattern.test(password)) {
+
+        alert(
+        "Password must contain:\n\n" +
+        "✓ 1 Uppercase Letter\n" +
+        "✓ 1 Lowercase Letter\n" +
+        "✓ 1 Number\n" +
+        "✓ 1 Special Character\n" +
+        "✓ Minimum 8 Characters"
+        );
+
+        return false;
+    }
+
+    if(password !== confirm) {
+
+        alert(
+        "Passwords do not match!"
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+</script>
+<title>AI Career Guidance</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="left-panel">
+
+    <h1>AI Career Guidance</h1>
+
+    <h3>Personalized Career Planning Platform</h3>
+
+    <img
+    src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"
+    class="career-img">
+
+    <div class="desc">
+
+        <h2>Build Your Future with AI</h2>
+
+        <p>
+            Create your account and receive personalized
+            career recommendations, skill analysis and
+            learning roadmaps.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="right-panel">
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+        Fill your details below
+    </p>
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        <input
+        type="text"
+        name="username"
+        placeholder="Username"
+        required>
+
+        <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        required>
+
+        <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        required>
+
+        <input
+        type="password"
+        name="confirm_password"
+        placeholder="Confirm Password"
+        required>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <a href="/login">
+        Already have an account?
+    </a>
+
+    <div class="rules">
+
+        <h4>Password Requirements</h4>
+
+        <ul>
+            <li>Minimum 8 characters</li>
+            <li>One Uppercase Letter</li>
+            <li>One Lowercase Letter</li>
+            <li>One Number</li>
+            <li>One Special Character</li>
+        </ul>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

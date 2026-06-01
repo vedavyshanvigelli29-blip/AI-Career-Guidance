@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Main Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<div class="top-bar">
+
+<a href="/profile" class="profile">
+
+<div class="avatar">
+{{ username[0]|upper }}
+</div>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+<div class="welcome-section">
+
+<h1>
+👋 Welcome {{ username }}
+</h1>
+<div class="user-info">
+
+    <div class="info-box">
+        🎓 Student
+    </div>
+
+    <div class="info-box">
+        🤖 AI Career Guidance
+    </div>
+
+    <div class="info-box">
+        📈 Career Planning
+    </div>
+
+</div>
+<p>
+AI Career Guidance Dashboard
+</p>
+
+</div>
+
+<div class="cards">
+
+<a href="/start_assessment" class="card">
+📋 Assessment
+</a>
+
+<a href="/career_recommendation" class="card">
+🎯 Career Recommendation
+</a>
+
+<a href="/roadmap" class="card">
+🗺️ Roadmap Planner
+</a>
+
+<a href="/resume_analyzer" class="card">
+📄 Resume Analyzer
+</a>
+
+<a href="/course_recommendation" class="card">
+📚 Course Recommendation
+</a>
+
+</div>
+
+<div class="logout-section">
+
+<a href="/logout"
+class="logout-btn">
+Logout
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
