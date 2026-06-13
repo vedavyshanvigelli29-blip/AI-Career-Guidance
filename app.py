@@ -16,13 +16,17 @@ from agents import recommend_career
 import pdfplumber
 
 from agents import analyze_resume
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 # -----------------------------------
 # FLASK SETUP
 # -----------------------------------
 
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = 'neuroverse_secret_key'
+app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
 
 # -----------------------------------
 # DATABASE
@@ -40,12 +44,8 @@ app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
 
-# ENTER YOUR EMAIL
-app.config['MAIL_USERNAME'] = 'vu.241fa04842@gmail.com'
-
-# ENTER YOUR APP PASSWORD
-app.config['MAIL_PASSWORD'] = 'bjkzuzkrvlsmhnfw'
-
+app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERNAME")
+app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
 mail = Mail(app)
 
 # -----------------------------------
@@ -539,22 +539,38 @@ def submit_assessment():
         username=session.get("username")
     ).first()
 
-    report = evaluate_assessment(
+    try:
+
+        report = evaluate_assessment(
         profile,
         score
     )
-    career_report = recommend_career(
-    profile,
-    score,
-    report
+
+    except Exception as e:
+
+        return f"Evaluation Agent Error: {e}"
+    try:
+
+        career_report = recommend_career(
+        profile,
+        score,
+        report
     )
 
+    except Exception as e:
+
+        return f"Career Agent Error: {e}"
     session["career_report"] = str(career_report)
-    roadmap_report = generate_roadmap(
-    profile,
-    career_report
+    try:
+
+        roadmap_report = generate_roadmap(
+        profile,
+        career_report
     )
 
+    except Exception as e:
+
+        return f"Roadmap Agent Error: {e}"
     session["roadmap_report"] = str(
         roadmap_report
     )
@@ -678,4 +694,4 @@ def analyze_resume_route():
 
 
 if __name__ == '__main__':
-    app.run(debug=False)
+    app.run(debug=True, use_reloader=False)

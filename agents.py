@@ -4,9 +4,13 @@ from crewai import Agent
 from crewai import Task
 from crewai import Crew
 from crewai import LLM
+from dotenv import load_dotenv
+import os
 
-os.environ["GOOGLE_API_KEY"] = "my_api_key"
-GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY")
+load_dotenv()
+
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
 
 llm = LLM(
     model="gemini/gemini-2.5-flash",
@@ -375,6 +379,8 @@ Analyze:
 6. Suggestions
 
 Keep response short.
+Keep response short and simple.
+
 
 """,
 
